@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Three original 3D shorts by Mouse Cave Automation. Watermarked review copies with production notes, frame cues and playback checks.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Motion studies · Mouse Cave Automation</title>
+  <script defer src="screening.js"></script>
+</head>
+<body>
+<header class="top wrap">
+  <div class="studio"><img width="43" height="41" src="mark.svg" alt="">Mouse Cave</div>
+  <div class="lang" aria-label="Language">
+    <button id="en" lang="en" aria-pressed="true">EN</button>
+    <button id="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1 data-text="title">Motion studies</h1>
+    <button class="all" id="all">
+      <svg width="19" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true">
+        <path d="M1 3H13M1 9H9M1 15H9" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 7v10l8-5Z" fill="currentColor"/>
+      </svg>
+      <span data-text="all">Play all</span>
+    </button>
+  </div>
+  <div class="room">
+    <section id="theater" aria-labelledby="title">
+      <div id="screen">
+        <video id="film" controls preload="metadata" playsinline width="1280" height="720"
+               src="media/midnight-clerk.mp4" poster="media/midnight-clerk.webp" aria-describedby="story"></video>
+        <button id="start" hidden aria-label="Play">
+          <svg viewBox="0 0 54 54" width="30" height="30" fill="currentColor" aria-hidden="true">
+            <path d="M16 9 Q16 6 19 8L46 25 Q49 27 46 29L19 46 Q16 48 16 45Z"/>
+          </svg>
+        </button>
+      </div>
+      <p id="error" hidden role="alert"></p>
+      <header class="info">
+        <h2 id="title" aria-live="polite">The Midnight Clerk</h2>
+        <span class="mono" id="length">10.25 s</span>
+      </header>
+      <p id="story">A tap on the bell wakes a sleepy ticket machine. Number 047 flips to 048. The slip asks you to arrive yesterday.</p>
+      <nav id="cues" aria-label="Shot cues"></nav>
+    </section>
+    <aside aria-label="Playlist">
+      <div class="list-head"><h2 data-text="library">Short films</h2><span class="mono">34.25 s</span></div>
+      <nav id="films" aria-label="Film selection">
+        <a href="media/midnight-clerk.mp4">The Midnight Clerk</a>
+        <a href="media/nell-and-grove.mp4">Nell &amp; Grove Keeper</a>
+        <a href="media/fossil-turn.mp4">Fossil Turn</a>
+      </nav>
+      <details id="notes" open>
+        <summary><span data-text="notes">Production notes</span><span class="fold" aria-hidden="true"></span></summary>
+        <p id="process"></p>
+        <dl id="facts"></dl>
+      </details>
+    </aside>
+  </div>
+</main>
+<footer class="wrap">
+  <div class="byline">Mouse Cave Automation</div>
+  <p data-text="credit">Original studies made with Codex, an AI assistant. The films use custom geometry, rigged animation and synthesized sound. All three are watermarked previews.</p>
+</footer>
+</body>
+</html>

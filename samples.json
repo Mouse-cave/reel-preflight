@@ -1,0 +1,14 @@
+{
+  "midnight-clerk.mp4": {
+    "frames": 246,
+    "sha256": "990acbd2bb5cd3c76d165ea80bf1131061bc6ef5a2a84465633f5371033655ae"
+  },
+  "nell-and-grove.mp4": {
+    "frames": 480,
+    "sha256": "eb08be5df2f189b4282b3d172bbfd485aa713e187a6a2d295c0b252590d67cd9"
+  },
+  "fossil-turn.mp4": {
+    "frames": 96,
+    "sha256": "69af70746065bdba1cf892f438057c25c03ee432531aec73f11fccbdb4f73bb4"
+  }
+}

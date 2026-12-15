@@ -1,0 +1,217 @@
+'use strict';
+
+const items = [
+  {
+    id:'midnight-clerk', frames:246, lufs:'−19.4', peak:'−2.7',
+    en:{
+      title:'The Midnight Clerk',
+      story:'A tap on the bell wakes a sleepy ticket machine. Number 047 flips to 048. The slip asks you to arrive yesterday.',
+      notes:'The eyes move first. The counter follows, then the paper curls out between the teeth. The last shot shows the same action in a browser, including the wireframe.',
+      cues:[[0,'Bell'],[2.55,'Ticket'],[6.25,'Turntable']]
+    },
+    zh:{
+      title:'夜班取号兽',
+      story:'铃响，值夜班的小狮子睁开眼。号码从 047 翻到 048，纸条上写着“请于昨日到场”。',
+      notes:'视线先动，数字翻页，再让纸条沿着弧线从牙齿间滑出。片尾切入浏览器中的实时模型，展示同一动作和线框。',
+      cues:[[0,'响铃'],[2.55,'出票'],[6.25,'转台']]
+    }
+  },
+  {
+    id:'nell-and-grove', frames:480, lufs:'−19.1', peak:'−4.7',
+    en:{
+      title:'Nell & Grove Keeper',
+      story:'Nell waves hello and leads a stretch. A tiny guardian made of acorns takes the last four seconds for a walk.',
+      notes:'Nell has 52 facial controls and 14 speech shapes. The opening uses Blender. Everything after the wave plays in Three.js, including the three views of her movement. The score is original.',
+      cues:[[0,'Wave'],[4,'Face'],[8,'Poses'],[12,'Mesh'],[16,'Keeper']]
+    },
+    zh:{
+      title:'Nell 与橡果守卫',
+      story:'Nell 挥手，带着观众一起拉伸。最后四秒，一颗小橡果迈开步子走进画面。',
+      notes:'Nell 有 52 项面部控制和 14 个发音口型。开头由 Blender 渲染，随后用 Three.js 演示表情、三种姿态、线框和守卫的步态。配乐为原创合成。',
+      cues:[[0,'挥手'],[4,'表情'],[8,'姿态'],[12,'线框'],[16,'守卫']]
+    }
+  },
+  {
+    id:'fossil-turn', frames:96, lufs:'−16.0', peak:'−5.7',
+    en:{
+      title:'Fossil Turn',
+      story:'The neck dips, the head swings around and the jaw opens. A low rumble gives the fossil its voice.',
+      notes:'Eight joints drive the motion. The last twenty frames hold the pose while the sound decays. The bones, surface and voice are original interpretations of a theropod.',
+      cues:[[0,'Turn'],[1.6,'Roar'],[76/24,'Hold']]
+    },
+    zh:{
+      title:'化石转身',
+      story:'颈部微沉，头骨转向观众，下颌张开。一阵低沉的轰鸣让化石有了声音。',
+      notes:'八个关节带动动作，最后二十帧保持姿势，让声音慢慢消退。造型、表面质感和声音均为原创演绎。',
+      cues:[[0,'转身'],[1.6,'张颌'],[76/24,'定格']]
+    }
+  }
+];
+
+const copy = {
+  en:{
+    title:'Motion studies', all:'Play all', stop:'Stop all', library:'Short films',
+    notes:'Production notes', play:'Play', cue:'Shot cues', select:'Film selection',
+    measure:['Picture','Frames','Loudness','True peak'],
+    credit:'Original studies made with Codex, an AI assistant. The films use custom geometry, rigged animation and synthesized sound. All three are watermarked previews.',
+    error:'Playback could not start. Try the play button or open the MP4 file in the media folder.'
+  },
+  zh:{
+    title:'三维动画', all:'全部播放', stop:'停止连播', library:'短片',
+    notes:'制作笔记', play:'播放', cue:'跳转至镜头', select:'选片',
+    measure:['画面','帧数','综合响度','真峰值'],
+    credit:'独立创作，使用 AI 助手 Codex。三部短片均采用原创几何模型、骨骼动画与合成音效，仅提供带水印的预览。',
+    error:'当前无法播放。可以重试，或直接打开 media 里的 MP4 文件。'
+  }
+};
+
+const el = id => document.getElementById(id);
+const video = el('film');
+const start = el('start');
+const all = el('all');
+let current = 0;
+let lang = 'en';
+let continuous = false;
+let request = 0;
+
+function node(tag, text, cls) {
+  const element = document.createElement(tag);
+  if (text !== null) element.textContent = text;
+  if (cls) element.className = cls;
+  return element;
+}
+
+function sequence(on) {
+  continuous = on;
+  all.querySelector('span').textContent = copy[lang][on ? 'stop' : 'all'];
+  all.setAttribute('aria-pressed', String(on));
+}
+
+function markShot() {
+  const shots = items[current][lang].cues;
+  let active = 0;
+  shots.forEach(([t], i) => { if (video.currentTime + .0001 >= t) active = i; });
+  Array.from(el('cues').children).forEach((button, i) => {
+    button.setAttribute('aria-current', String(i === active));
+  });
+}
+
+function display() {
+  const dict = copy[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+  document.title = dict.title + ' · Mouse Cave Automation';
+  document.querySelectorAll('[data-text]').forEach(t => {
+    t.textContent = dict[t.dataset.text];
+  });
+  ['en', 'zh'].forEach(id => el(id).setAttribute('aria-pressed', String(id === lang)));
+  const item = items[current];
+  const words = item[lang];
+  video.setAttribute('aria-label', words.title);
+  start.setAttribute('aria-label', dict.play + ' ' + words.title);
+  el('error').textContent = dict.error;
+  el('title').textContent = words.title;
+  el('story').textContent = words.story;
+  el('process').textContent = words.notes;
+  el('length').textContent = (item.frames/24).toFixed(2) + ' s';
+  const stats = ['HD · 24 fps', String(item.frames), item.lufs + ' LUFS', item.peak + ' dBTP'];
+  el('facts').replaceChildren(...dict.measure.map((name, i) => {
+    const row = node('div');
+    row.append(node('dt', name), node('dd', stats[i]));
+    return row;
+  }));
+  el('films').setAttribute('aria-label', dict.select);
+  items.forEach((film, i) => {
+    const button = el('films').children[i];
+    button.querySelector('.clip-name').textContent = film[lang].title;
+    button.setAttribute('aria-current', String(i === current));
+  });
+  el('cues').setAttribute('aria-label', dict.cue);
+  el('cues').replaceChildren(...words.cues.map(([t, label]) => {
+    const button = node('button', null, 'cue');
+    const time = node('time', '0:' + String(Math.floor(t)).padStart(2, '0'));
+    time.dateTime = 'PT' + t.toFixed(3) + 'S';
+    button.append(time, document.createTextNode(label));
+    button.onclick = () => { video.currentTime = t; play(); };
+    return button;
+  }));
+  markShot();
+  sequence(continuous);
+}
+
+async function play() {
+  const serial = ++request;
+  el('error').hidden = true;
+  start.hidden = true;
+  video.controls = true;
+  try {
+    await video.play();
+  } catch (err) {
+    if (serial !== request || err.name === 'AbortError') return;
+    sequence(false);
+    start.hidden = false;
+    video.controls = false;
+    el('error').hidden = false;
+  }
+}
+
+function choose(index) {
+  request++;
+  current = index;
+  video.pause();
+  video.src = 'media/' + items[index].id + '.mp4';
+  video.poster = 'media/' + items[index].id + '.webp';
+  video.load();
+  el('error').hidden = true;
+  video.controls = false;
+  start.hidden = false;
+  display();
+}
+
+el('films').replaceChildren(...items.map((item, i) => {
+  const button = node('button', null, 'clip');
+  const img = node('img');
+  img.src = 'media/' + item.id + '.webp';
+  img.alt = '';
+  const name = node('span', '', 'clip-name');
+  const meta = node('span', null, 'clip-meta');
+  meta.append(node('span', (item.frames/24).toFixed(2) + ' s', 'mono'));
+  const cell = node('span');
+  cell.append(name, meta);
+  button.append(img, cell);
+  button.onclick = () => {
+    sequence(false);
+    choose(i);
+    if (el('screen').getBoundingClientRect().top < 0) el('screen').scrollIntoView({block:'center'});
+    play();
+  };
+  return button;
+}));
+
+el('zh').onclick = () => { lang = 'zh'; display(); };
+el('en').onclick = () => { lang = 'en'; display(); };
+start.onclick = () => { play(); video.focus({preventScroll:true}); };
+all.onclick = () => {
+  if (continuous) {
+    sequence(false);
+    choose(current);
+  } else {
+    sequence(true);
+    choose(0);
+    play();
+  }
+};
+video.onended = () => {
+  if (continuous && current + 1 < items.length) {
+    choose(current + 1);
+    play();
+  } else {
+    sequence(false);
+    video.controls = false;
+    start.hidden = false;
+  }
+};
+video.ontimeupdate = markShot;
+video.onplay = () => { start.hidden = true; video.controls = true; };
+video.controls = false;
+start.hidden = false;
+display();

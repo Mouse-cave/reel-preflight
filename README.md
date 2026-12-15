@@ -1,0 +1,60 @@
+# Motion studies · Mouse Cave Automation
+
+Three short, independent 3D films and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
+
+**[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, an option to play all three films and eleven shot cues. No installation needed.
+
+## The Midnight Clerk
+
+[![A lion-faced ticket machine wakes up and issues ticket 048](dist/media/midnight-clerk-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/midnight-clerk.mp4)
+
+[Film with sound · 10.25 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/midnight-clerk.mp4)
+
+Tap the bell. The clerk glances at the counter, flips the number and prints a ticket asking you to arrive yesterday. The paper bends as it comes out between the teeth. At 6.25 seconds, the desk gives way to a Three.js turntable and a wireframe view of the prop.
+
+## Nell & Grove Keeper
+
+[![Nell waves and smiles](dist/media/nell-and-grove-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/nell-and-grove.mp4)
+
+[Film with sound · 20 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/nell-and-grove.mp4)
+
+Nell has 52 facial controls and 14 speech shapes. The first four seconds were rendered in Blender. In the desktop browser sequences, look for the speech shapes at 4 seconds, the forward fold, reach and lunge at 8, and the second character at 16. The soundtrack is an original instrumental. The mouth movements demonstrate individual shapes without spoken dialogue.
+
+## Fossil Turn
+
+[![A fossil turns and opens its hinged jaw](dist/media/fossil-turn-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/fossil-turn.mp4)
+
+[Film with sound · 4 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/fossil-turn.mp4)
+
+Eight joints carry a turn from the base of the neck to the jaw. The last twenty frames hold while the synthesized rumble dies away. The form and sound are stylized.
+
+All previews use custom geometry. The editable projects, models and audio stems are kept separately.
+
+## Verify the review copies
+
+The checker uses Python 3.9+ and FFmpeg 7.1. It needs no Python packages, FFprobe or network connection. Set `FFMPEG` to a local FFmpeg executable if it is outside your PATH.
+
+```sh
+python3 preflight.py
+python3 preflight.py --json
+python3 preflight.py --fps 24 --size 1280x720 --frames 96 dist/media/fossil-turn.mp4
+python3 -m unittest -v
+```
+
+With no paths, it compares the films to the frame counts and SHA-256 digests in [samples.json](samples.json). With your own local paths, it checks the delivery profile without requiring a digest. It checks every requested file and exits with code 1 if any copy fails.
+
+| Film | Frames at 24 fps | Integrated loudness | True peak |
+| --- | ---: | ---: | ---: |
+| The Midnight Clerk | 246 | −19.4 LUFS | −2.7 dBTP |
+| Nell & Grove Keeper | 480 | −19.1 LUFS | −4.7 dBTP |
+| Fossil Turn | 96 | −16.0 LUFS | −5.7 dBTP |
+
+The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
+
+The checker walks the top-level MP4 boxes, then asks FFmpeg to decode both streams. It compares each presentation timestamp with its expected position using the source time base and a rational frame rate. Audio blocks must be contiguous. The decoded duration may differ from the picture by up to one 1,024-sample AAC packet. Checks cover technical delivery. Intentional holds, lip synchronization, visual quality and rights still need review.
+
+The integration tests create temporary copies with a missing frame, a changed frame rate and a truncated audio track. They require FFmpeg with libx264. Run the checker on trusted, short local exports. A full decode can take significant time and the tool holds the encoded file and frame logs in memory.
+
+## 本机播放
+
+下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。三部短片均可直接播放和跳转镜头。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。
