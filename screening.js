@@ -147,6 +147,27 @@ const items = [
     },
     lufs:"−18.2",
     peak:"−3.0"
+  },
+  {
+    id:"dusk",
+    frames:360,
+    portrait:false,
+    captionLine:4,
+    en:{
+      title:"Dusk",
+      story:"Two orange tabs, a brass socket and a quarter turn. Watch the light come on from inside the lamp.",
+      notes:"The section view follows one tab under the brass lip. The angle readout uses the same motion curve as the model. The stop lands on frame 213 and the light starts to rise after frame 243, counting from zero. An original Blender concept study with synthesized sound.",
+      cues:[[0,"Dusk"],[2,"Align"],[4,"Lower"],[5.375,"Cutaway"],[7,"Turn"],[10.125,"Light"]]
+    },
+    zh:{
+      title:"暮灯",
+      story:"两枚橙色卡耳对准黄铜底座。转动四分之一圈，看看灯是怎么亮起来的。",
+      notes:"剖面展示卡耳如何沉到压环下方。角度读数和模型使用同一条动画曲线。从第 0 帧算起，卡耳在第 213 帧到达止挡，灯光在第 243 帧后渐亮。这是用 Blender 创作的概念演示，配有原创合成音效。",
+      cues:[[0,"暮灯"],[2,"对准"],[4,"落座"],[5.375,"剖面"],[7,"旋转"],[10.125,"亮灯"]],
+      subtitles:[[5,40,"暮灯 · 旋转锁扣台灯"],[47,85,"第一步　对准两侧缺口"],[92,124,"第二步　垂直放下"],[130,164,"剖面 · 卡耳落到压环下方"],[172,221,"第三步　旋转 90° 至止挡"],[228,260,"已锁定"],[311,358,"暮灯 · 轻转四分之一圈，点亮灯光"]]
+    },
+    lufs:"−18.6",
+    peak:"−3.8"
   }
 ];
 
