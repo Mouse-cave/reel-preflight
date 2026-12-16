@@ -10,5 +10,11 @@
   "fossil-turn.mp4": {
     "frames": 96,
     "sha256": "69af70746065bdba1cf892f438057c25c03ee432531aec73f11fccbdb4f73bb4"
+  },
+  "yesterday-please.mp4": {
+    "frames": 1152,
+    "sha256": "f0e436e337a56c49b393a234ff7842ec5cc40de96433dd7f67e23b25659440c8",
+    "max_bytes": 12000000,
+    "size": "1280x720"
   }
 }

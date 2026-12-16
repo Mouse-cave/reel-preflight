@@ -8,9 +8,10 @@ from pathlib import Path
 import struct
 import subprocess
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 
-from preflight import HERE, Rejected, inspect_boxes, main, read_audio, read_track
+from preflight import DEFAULT_MAX_BYTES, HERE, Rejected, inspect, inspect_boxes, main, read_audio, read_track
 
 
 def box(code, body=b""):
@@ -69,7 +70,22 @@ class IntegrationTests(unittest.TestCase):
     def test_all_approved_copies(self):
         rc, items = self.invoke()
         self.assertEqual(rc, 0, items)
-        self.assertEqual([item["frames"] for item in items], [246, 480, 96])
+        self.assertEqual([item["frames"] for item in items], [246, 480, 96, 1152])
+
+    def test_manifest_dimensions_and_explicit_override(self):
+        source = HERE / "dist/media/fossil-turn.mp4"
+        ref = dict(json.loads((HERE / "samples.json").read_text())[source.name], size="720x1280")
+        opts = SimpleNamespace(max_bytes=None, fps=Fraction(24), size=None)
+        with self.assertRaisesRegex(Rejected, "unexpected video dimensions"):
+            inspect(source, opts, ref)
+        opts.size = "1280x720"
+        self.assertEqual(inspect(source, opts, ref)["size"], "1280x720")
+        opts.size = None
+        for bad in ["", "0x720", "1280X720", 720, None, True]:
+            ref["size"] = bad
+            with self.subTest(bad=bad), self.assertRaisesRegex(Rejected, "invalid expected width"):
+                inspect(source, opts, ref)
+        self.assertEqual(self.invoke(source, "--size", "720x1280")[0], 1)
 
     def test_bad_input_does_not_hide_a_good_file(self):
         clip = HERE / "dist/media/fossil-turn.mp4"
@@ -105,6 +121,30 @@ class IntegrationTests(unittest.TestCase):
         clip = HERE / "dist/media/fossil-turn.mp4"
         for args in [("--frames", 95), ("--max-bytes", 200)]:
             self.assertEqual(self.invoke(clip, *args)[0], 1)
+
+    def test_override_applies_to_every_sample(self):
+        rc, rows = self.invoke("--max-bytes", 3000)
+        self.assertEqual(rc, 1)
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertEqual(row["error"], "file exceeds 3000 bytes")
+
+    def test_manifest_limit_is_local_to_one_copy(self):
+        opts = SimpleNamespace(max_bytes=None)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "oversize.mp4"
+            with path.open("wb") as handle:
+                handle.truncate(DEFAULT_MAX_BYTES + 1)
+            # A larger per-film budget gets as far as container checks.
+            with self.assertRaises(Rejected) as bad_box:
+                inspect(path, opts, {"max_bytes": DEFAULT_MAX_BYTES + 1})
+            self.assertNotIn("file exceeds", str(bad_box.exception))
+            for ref in (None, {"frames": 1}):
+                with self.assertRaisesRegex(Rejected, f"file exceeds {DEFAULT_MAX_BYTES} bytes"):
+                    inspect(path, opts, ref)
+            for value in (0, -1, 2.5, "4000000", True, None):
+                with self.subTest(value=value), self.assertRaisesRegex(Rejected, "invalid byte limit"):
+                    inspect(path, opts, {"max_bytes": value})
 
 
 if __name__ == "__main__":

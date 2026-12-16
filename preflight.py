@@ -12,6 +12,8 @@ import sys
 
 
 HERE = Path(__file__).resolve().parent
+DEFAULT_MAX_BYTES = 4_000_000
+DEFAULT_SIZE = "1280x720"
 
 
 class Rejected(ValueError):
@@ -114,14 +116,23 @@ def decode(path):
 def inspect(path, options, reference=None):
     require(path.is_file() and path.suffix.lower() == ".mp4", "expected a local MP4")
     size = path.stat().st_size
-    require(size <= options.max_bytes, f"file exceeds {options.max_bytes} bytes")
+    limit = options.max_bytes
+    if limit is None:
+        limit = (reference or {}).get("max_bytes", DEFAULT_MAX_BYTES)
+    require(type(limit) is int and limit > 0, "invalid byte limit")
+    require(size <= limit, f"file exceeds {limit} bytes")
     data = path.read_bytes()
     inspect_boxes(data)
     digest = hashlib.sha256(data).hexdigest()
     if reference:
         require(digest == reference["sha256"], "SHA-256 differs from approved copy")
+    dimensions = options.size
+    if dimensions is None:
+        dimensions = (reference or {}).get("size", DEFAULT_SIZE)
+    require(isinstance(dimensions, str) and re.fullmatch(r"[1-9]\d*x[1-9]\d*", dimensions),
+            "invalid expected width and height")
     table, log = decode(path)
-    frames = read_track(table, options.fps, options.size)
+    frames = read_track(table, options.fps, dimensions)
     duration = frames / options.fps
     samples, lufs, peak = read_audio(table, log)
     # Decoders may retain the tail of the last 1024-sample AAC-LC packet.
@@ -132,7 +143,7 @@ def inspect(path, options, reference=None):
     expected = reference["frames"] if reference else options.frames
     if expected is not None:
         require(frames == expected, f"expected {expected} frames, got {frames}")
-    return dict(file=path.name, passed=True, size=options.size, fps=str(options.fps),
+    return dict(file=path.name, passed=True, size=dimensions, fps=str(options.fps),
                 frames=frames, seconds=round(float(duration), 6), bytes=size, sha256=digest,
                 audio_delta_samples=round(float(delta), 2), lufs=lufs, peak_dbtp=peak)
 
@@ -141,12 +152,12 @@ def main(argv=None):
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("files", type=Path, nargs="*", help="Omit to verify the bundled portfolio")
     args.add_argument("--fps", default=Fraction(24), type=Fraction, help="24 or a ratio like 30000/1001")
-    args.add_argument("--size", default="1280x720")
+    args.add_argument("--size", help="Override each file's dimensions (default 1280x720 or manifest entry)")
     args.add_argument("--frames", type=int, help="Expected frame count for each supplied file")
-    args.add_argument("--max-bytes", type=int, default=4000000)
+    args.add_argument("--max-bytes", type=int, help="Override each file's limit (default 4000000 or manifest entry)")
     args.add_argument("--json", action="store_true")
     options = args.parse_args(argv)
-    if options.fps <= 0 or options.max_bytes <= 0 or (options.frames is not None and options.frames <= 0):
+    if options.fps <= 0 or any(x is not None and x <= 0 for x in (options.max_bytes, options.frames)):
         args.error("use positive values")
     if options.files:
         jobs = [(path, None) for path in options.files]

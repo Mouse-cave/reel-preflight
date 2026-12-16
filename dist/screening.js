@@ -45,6 +45,25 @@ const items = [
       notes:'八个关节带动动作，最后二十帧保持姿势，让声音慢慢消退。造型、表面质感和声音均为原创演绎。',
       cues:[[0,'转身'],[1.6,'张颌'],[76/24,'定格']]
     }
+  },
+  {
+    id:"yesterday-please",
+    frames:1152,
+    en:{
+      title:"Yesterday, Please",
+      story:"Her birthday message to Mom arrives just after midnight. At a night counter, a lion prints a ticket that offers a second chance.",
+      notes:"The clock hands, date and message bubbles rewind together. Watch the exchange of glances before the candle goes out. The bell, printer, score and breath were synthesized for the film.",
+      cues:[[0,"Midnight"],[9.42,"Bell"],[15.042,"Ticket"],[21.21,"Rewind"],[28.42,"Send"],[35.38,"Candle"]],
+      subtitles:[[0,43,"Mom · I saved you a slice of cake."],[43,102,"12:00 AM · Happy birthday, Mom!"],[361,423,"No. 048 · Please arrive yesterday."],[636,682,"11:59 PM · Unsent"],[683,718,"Happy birthday, Mom!"],[718,745,"Mom is typing…"],[745,805,"Blow out the candle for me?"]]
+    },
+    zh:{
+      title:"请于昨日到场",
+      story:"给妈妈的生日祝福，偏偏到了次日零点才送达。深夜柜台的小狮子吐出一张纸条，给了她第二次机会。",
+      notes:"秒针、日历和手机消息共用一条时间轴。留意女孩吹灭蜡烛前的目光变化。铃声、出票声、配乐和吹气声均为这部片单独合成。",
+      cues:[[0,"零点"],[9.42,"按铃"],[15.042,"纸条"],[21.21,"倒转"],[28.42,"重发"],[35.38,"蜡烛"]]
+    },
+    lufs:"−18.9",
+    peak:"−4.3"
   }
 ];
 
@@ -53,14 +72,14 @@ const copy = {
     title:'Motion studies', all:'Play all', stop:'Stop all', library:'Short films',
     notes:'Production notes', play:'Play', cue:'Shot cues', select:'Film selection',
     measure:['Picture','Frames','Loudness','True peak'],
-    credit:'Original studies made with Codex, an AI assistant. The films use custom geometry, rigged animation and synthesized sound. All three are watermarked previews.',
+    credit:'Original 3D studies made with Codex, an AI assistant. Each watermarked preview features custom models, rigged animation and synthesized sound.',
     error:'Playback could not start. Try the play button or open the MP4 file in the media folder.'
   },
   zh:{
     title:'三维动画', all:'全部播放', stop:'停止连播', library:'短片',
     notes:'制作笔记', play:'播放', cue:'跳转至镜头', select:'选片',
     measure:['画面','帧数','综合响度','真峰值'],
-    credit:'独立创作，使用 AI 助手 Codex。三部短片均采用原创几何模型、骨骼动画与合成音效，仅提供带水印的预览。',
+    credit:'独立创作，使用 AI 助手 Codex。每部短片均采用原创几何模型、骨骼动画与合成音效，仅提供带水印的预览。',
     error:'当前无法播放。可以重试，或直接打开 media 里的 MP4 文件。'
   }
 };
@@ -69,6 +88,7 @@ const el = id => document.getElementById(id);
 const video = el('film');
 const start = el('start');
 const all = el('all');
+el('total').textContent = (items.reduce((sum, film) => sum + film.frames, 0)/24).toFixed(2) + ' s';
 let current = 0;
 let lang = 'en';
 let continuous = false;
@@ -96,6 +116,30 @@ function markShot() {
   });
 }
 
+// A separate local track per short keeps stale subtitle choices out of the player.
+function translate(item) {
+  const old = video.querySelector('track');
+  if (old && old.dataset.film === item.id) {
+    old.track.mode = old.srclang === lang ? 'showing' : 'disabled';
+    return;
+  }
+  if (old) old.remove();
+  const code = ['en', 'zh'].find(c => item[c].subtitles);
+  if (!code) return;
+  const timestamp = f => new Date(Math.round(f*1000/24)).toISOString().slice(11,23);
+  const cues = item[code].subtitles.map(([start, end, text]) =>
+    timestamp(start) + ' --> ' + timestamp(end) + (item.portrait ? ' line:9%' : ' line:12%') + '\n' + text
+  );
+  const tag = node('track');
+  tag.kind = 'subtitles';
+  tag.label = code === 'zh' ? '画面文字' : 'On-screen text';
+  tag.srclang = code;
+  tag.dataset.film = item.id;
+  tag.src = 'data:text/vtt;charset=utf-8,' + encodeURIComponent('WEBVTT\n\n' + cues.join('\n\n') + '\n');
+  video.append(tag);
+  tag.track.mode = code === lang ? 'showing' : 'disabled';
+}
+
 function display() {
   const dict = copy[lang];
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
@@ -106,6 +150,8 @@ function display() {
   ['en', 'zh'].forEach(id => el(id).setAttribute('aria-pressed', String(id === lang)));
   const item = items[current];
   const words = item[lang];
+  document.querySelector('.room').classList.toggle('portrait', Boolean(item.portrait));
+  translate(item);
   video.setAttribute('aria-label', words.title);
   start.setAttribute('aria-label', dict.play + ' ' + words.title);
   el('error').textContent = dict.error;
@@ -113,7 +159,7 @@ function display() {
   el('story').textContent = words.story;
   el('process').textContent = words.notes;
   el('length').textContent = (item.frames/24).toFixed(2) + ' s';
-  const stats = ['HD · 24 fps', String(item.frames), item.lufs + ' LUFS', item.peak + ' dBTP'];
+  const stats = [(item.portrait ? '9∶16' : '16∶9') + ' · 24 fps', String(item.frames), item.lufs + ' LUFS', item.peak + ' dBTP'];
   el('facts').replaceChildren(...dict.measure.map((name, i) => {
     const row = node('div');
     row.append(node('dt', name), node('dd', stats[i]));
