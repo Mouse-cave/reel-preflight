@@ -168,6 +168,27 @@ const items = [
     },
     lufs:"−18.6",
     peak:"−3.8"
+  },
+  {
+    id:"last-tram",
+    frames:360,
+    portrait:true,
+    captionLine:76,
+    en:{
+      title:"Last Tram",
+      story:"The last tram leaves at 23:59. Find three lost items without waking the station cat.",
+      notes:"A real playthrough of our original hidden object game. We modeled the station in Blender, wrote the game in JavaScript and recorded four clicks, including a hint. The clockwork waltz, sound effects and tap markers were added for the short. The game itself stays offline.",
+      cues:[[0,"Search"],[1.5,"Umbrella"],[4.25,"Camera"],[7,"Hint"],[9.8,"Duck"],[11,"Ticket"]],
+      subtitles:[[0,40,"Find three lost items."],[46,103,"Two more to go."],[110,170,"Just one left!"],[182,237,"Look on the old suitcase."],[246,266,"All aboard!"],[279,354,"We caught the last tram!"]]
+    },
+    zh:{
+      title:"末班车",
+      story:"23:59 发车。找回三件失物，别吵醒柜台上的猫站长。",
+      notes:"原创找物小游戏通关实录。先用 Blender 做车站和道具，再用 JavaScript 实现拾取、提示和检票。四次点击完成一局，三次找物，一次看提示。后期配上手势、原创圆舞曲和音效。公开版仅供观看。",
+      cues:[[0,"找物"],[1.5,"红雨伞"],[4.25,"蓝相机"],[7,"提示"],[9.8,"小黄鸭"],[11,"车票"]]
+    },
+    lufs:"−18.3",
+    peak:"−4.8"
   }
 ];
 

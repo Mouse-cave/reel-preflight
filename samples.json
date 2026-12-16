@@ -46,5 +46,11 @@
     "sha256": "b5d28e1ac3ecb5d8f181a659ac312e85f8406aa64fa2292c79022690a3821169",
     "max_bytes": 4000000,
     "size": "1280x720"
+  },
+  "last-tram.mp4": {
+    "frames": 360,
+    "sha256": "45d0aa76ed43a69b3397b98600df7f6ae580a087d6c5b3057f4c4425b90a3879",
+    "max_bytes": 4000000,
+    "size": "720x1280"
   }
 }
