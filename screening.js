@@ -51,15 +51,15 @@ const items = [
     frames:1152,
     en:{
       title:"Yesterday, Please",
-      story:"Her birthday message to Mom arrives just after midnight. At a night counter, a lion prints a ticket that offers a second chance.",
-      notes:"The clock hands, date and message bubbles rewind together. Watch the exchange of glances before the candle goes out. The bell, printer, score and breath were synthesized for the film.",
+      story:"She hits send at midnight, just as Mom’s birthday ends. The lion at the counter prints a ticket that reads “Please arrive yesterday.”",
+      notes:"When the bell rings, the number wheel rolls from 047 to 048. Listen for a long whir and two short ones. When the clock runs backwards, her message slips back into the text field.",
       cues:[[0,"Midnight"],[9.42,"Bell"],[15.042,"Ticket"],[21.21,"Rewind"],[28.42,"Send"],[35.38,"Candle"]],
       subtitles:[[0,43,"Mom · I saved you a slice of cake."],[43,102,"12:00 AM · Happy birthday, Mom!"],[361,423,"No. 048 · Please arrive yesterday."],[636,682,"11:59 PM · Unsent"],[683,718,"Happy birthday, Mom!"],[718,745,"Mom is typing…"],[745,805,"Blow out the candle for me?"]]
     },
     zh:{
       title:"请于昨日到场",
-      story:"给妈妈的生日祝福，偏偏到了次日零点才送达。深夜柜台的小狮子吐出一张纸条，给了她第二次机会。",
-      notes:"秒针、日历和手机消息共用一条时间轴。留意女孩吹灭蜡烛前的目光变化。铃声、出票声、配乐和吹气声均为这部片单独合成。",
+      story:"她按完发送，才发现妈妈的生日已经过了。取号狮慢吞吞吐出一张票，请她昨天就来。",
+      notes:"按铃后，047 翻到 048。送纸马达响了一长两短。再看墙上的钟，秒针往回走时，她刚发出去的那句话也退回了输入框。",
       cues:[[0,"零点"],[9.42,"按铃"],[15.042,"纸条"],[21.21,"倒转"],[28.42,"重发"],[35.38,"蜡烛"]]
     },
     lufs:"−18.9",
@@ -194,14 +194,14 @@ const items = [
 
 const copy = {
   en:{
-    title:'Motion studies', all:'Play all', stop:'Stop all', library:'Short films',
+    title:'Motion studies', all:'Play all', stop:'Stop all', library:'Ten films',
     notes:'Production notes', play:'Play', cue:'Shot cues', select:'Film selection',
     measure:['Picture','Frames','Loudness','True peak'],
     credit:'Animation by Mouse Cave Automation with Codex, an AI assistant. Watermarked previews feature original 3D and drawn characters, animation and synthesized sound.',
     error:'Playback could not start. Try the play button or open the MP4 file in the media folder.'
   },
   zh:{
-    title:'动画短片', all:'全部播放', stop:'停止连播', library:'短片',
+    title:'动画短片', all:'全部播放', stop:'停止连播', library:'十部短片',
     notes:'制作笔记', play:'播放', cue:'跳转至镜头', select:'选片',
     measure:['画面','帧数','综合响度','真峰值'],
     credit:'Mouse Cave Automation 使用 AI 助手 Codex 独立制作。这里展示原创三维动画、动态漫画与合成音效，均为带水印的预览。',

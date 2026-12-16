@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#fff">
   <meta name="description" content="Original animated shorts by Mouse Cave Automation. Watermarked review copies with production notes, frame cues and playback checks.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' file: data:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="top wrap">
-  <div class="studio"><img width="43" height="41" src="mark.svg" alt="">Mouse Cave</div>
+  <div class="studio"><img width="60" height="60" src="mark.svg" alt="">MouseCave</div>
   <div class="lang" aria-label="Language">
     <button id="en" lang="en" aria-pressed="true">EN</button>
     <button id="zh" lang="zh-Hans" aria-pressed="false">中文</button>
@@ -21,7 +21,7 @@
 </header>
 <main class="wrap">
   <div class="intro">
-    <h1 data-text="title">Motion studies</h1>
+    <h1 id="title" aria-live="polite">The Midnight Clerk</h1>
     <button class="all" id="all">
       <svg width="19" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true">
         <path d="M1 3H13M1 9H9M1 15H9" stroke="currentColor" stroke-width="2"/>
@@ -42,11 +42,10 @@
         </button>
       </div>
       <p id="error" hidden role="alert"></p>
-      <header class="info">
-        <h2 id="title" aria-live="polite">The Midnight Clerk</h2>
+      <div class="info">
+        <p id="story">A tap on the bell wakes a sleepy ticket machine. Number 047 flips to 048. The slip asks you to arrive yesterday.</p>
         <span class="mono" id="length">10.25 s</span>
-      </header>
-      <p id="story">A tap on the bell wakes a sleepy ticket machine. Number 047 flips to 048. The slip asks you to arrive yesterday.</p>
+      </div>
       <nav id="cues" aria-label="Shot cues"></nav>
     </section>
     <aside aria-label="Playlist">
