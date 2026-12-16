@@ -1,14 +1,22 @@
 # Motion studies · Mouse Cave Automation
 
-Seven original animated shorts and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
+Eight original animated shorts and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
 
-**[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions on four films, continuous playback and 36 shot cues. No installation needed.
+**[Watch online](https://mouse-cave.github.io/reel-preflight/#lot-50)** · [中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/lot-50) · **[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions on five films, continuous playback and 42 shot cues. No installation needed.
+
+## Lot 50
+
+[![At a velvet auction house a collector and a star trade places.](dist/media/lot-50-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/lot-50.mp4)
+
+[Play](https://mouse-cave.github.io/reel-preflight/#lot-50) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/lot-50) · [MP4 · 50 s · vertical](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/lot-50.mp4)
+
+A collector pays nine million dollars for the last star. What could go wrong if he taps the glass? Listen for two missing beats in the waltz, then watch who presses the button next. The crow, star and auction house were built and animated in Blender. The score and effects were synthesized for the film.
 
 ## Vesper
 
 [![The ferrymaster tries on her uniform, then appears on a wooden pier at map scale.](dist/media/vesper-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/vesper.mp4)
 
-[Film with sound · 18 s · landscape](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/vesper.mp4)
+[Play](https://mouse-cave.github.io/reel-preflight/#vesper) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/vesper) · [MP4 · 18 s · landscape](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/vesper.mp4)
 
 Watch a single rig change costumes at 0:03, try a range of shapes at 0:06 and switch colour palettes at 0:09. At 0:15, find Vesper on the pier. On the 720p frame she stands 100 pixels tall at a 35° camera angle. The inset is a fourfold enlargement.
 
@@ -18,7 +26,7 @@ The dressed model uses 21,952 triangles at full detail and 9,410 at lower detail
 
 [![A little office moth tries to finish a poster and take a sip of tea](dist/media/one-tiny-change-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/one-tiny-change.mp4)
 
-[Film with sound · 10 s · vertical](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/one-tiny-change.mp4)
+[Play](https://mouse-cave.github.io/reel-preflight/#one-tiny-change) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/one-tiny-change) · [MP4 · 10 s · vertical](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/one-tiny-change.mp4)
 
 The client has approved the poster. Can the artist get one sip of tea before the next message arrives? An original felt-style puppet follows the files with its eyes. The same two notes interrupt the scene twice. The review screen is fictional. All music and effects were synthesized for the short.
 
@@ -26,7 +34,7 @@ The client has approved the poster. Can the artist get one sip of tea before the
 
 [![A courier gets a morning call and carries the sun across the city](dist/media/sun-relay-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/sun-relay.mp4)
 
-[Film with sound · 16 s · vertical](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/sun-relay.mp4)
+[Play](https://mouse-cave.github.io/reel-preflight/#sun-relay) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/sun-relay) · [MP4 · 16 s · vertical](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/sun-relay.mp4)
 
 The sun calls in sick at 6:01. Who can cover the shift? Nine moving comic panels turn a ringing telephone into a race across the skyline. The courier, ink paths, halftone screens, brass cue and twin bells were created for this short. The offline player offers a Chinese translation of the lettering.
 
@@ -34,7 +42,7 @@ The sun calls in sick at 6:01. Who can cover the shift? Nine moving comic panels
 
 [![The date on a phone rolls over at midnight. A clock runs backwards and a birthday candle flickers.](dist/media/yesterday-please-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/yesterday-please.mp4)
 
-[Film with sound · 48 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/yesterday-please.mp4)
+[Play](https://mouse-cave.github.io/reel-preflight/#yesterday-please) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/yesterday-please) · [MP4 · 48 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/yesterday-please.mp4)
 
 Her birthday message to Mom arrives at midnight, just too late. What if the clerk on the night shift could give her the minute back? The phone, clock hands and paper ticket follow the same timeline across 19 Blender shots and an animated end title. Chinese text appears in the film. Choose English in the offline player for translated captions.
 
@@ -42,7 +50,7 @@ Her birthday message to Mom arrives at midnight, just too late. What if the cler
 
 [![A lion-faced ticket machine wakes up and issues ticket 048](dist/media/midnight-clerk-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/midnight-clerk.mp4)
 
-[Film with sound · 10.25 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/midnight-clerk.mp4)
+[Play](https://mouse-cave.github.io/reel-preflight/#midnight-clerk) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/midnight-clerk) · [MP4 · 10.25 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/midnight-clerk.mp4)
 
 Tap the bell. The clerk glances at the counter, flips the number and prints a ticket asking you to arrive yesterday. The paper bends as it comes out between the teeth. At 6.25 seconds, the desk gives way to a Three.js turntable and a wireframe view of the prop.
 
@@ -50,7 +58,7 @@ Tap the bell. The clerk glances at the counter, flips the number and prints a ti
 
 [![Nell waves and smiles](dist/media/nell-and-grove-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/nell-and-grove.mp4)
 
-[Film with sound · 20 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/nell-and-grove.mp4)
+[Play](https://mouse-cave.github.io/reel-preflight/#nell-and-grove) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/nell-and-grove) · [MP4 · 20 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/nell-and-grove.mp4)
 
 Nell has 52 facial controls and 14 speech shapes. The first four seconds were rendered in Blender. In the desktop browser sequences, look for the speech shapes at 4 seconds, the forward fold, reach and lunge at 8, and the second character at 16. The soundtrack is an original instrumental. The mouth movements demonstrate individual shapes without spoken dialogue.
 
@@ -58,7 +66,7 @@ Nell has 52 facial controls and 14 speech shapes. The first four seconds were re
 
 [![A fossil turns and opens its hinged jaw](dist/media/fossil-turn-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/fossil-turn.mp4)
 
-[Film with sound · 4 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/fossil-turn.mp4)
+[Play](https://mouse-cave.github.io/reel-preflight/#fossil-turn) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/fossil-turn) · [MP4 · 4 s](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/fossil-turn.mp4)
 
 Eight joints carry a turn from the base of the neck to the jaw. The last twenty frames hold while the synthesized rumble dies away. The form and sound are stylized.
 
@@ -86,13 +94,14 @@ With no paths, it compares the films to the frame counts and SHA-256 digests in 
 | Sun Relay | 384 | −18.4 LUFS | −6.4 dBTP |
 | One Tiny Change | 240 | −18.5 LUFS | −3.3 dBTP |
 | Vesper | 432 | −18.6 LUFS | −7.2 dBTP |
+| Lot 50 | 1,200 | −18.2 LUFS | −3 dBTP |
 
-The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please*, *Sun Relay* and *One Tiny Change*. The last two use a 720 × 1280 portrait frame. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
+The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please*, *Sun Relay*, *One Tiny Change* and *Lot 50*. The last three use a 720 × 1280 portrait frame. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
 
 The checker walks the top-level MP4 boxes, then asks FFmpeg to decode both streams. It compares each presentation timestamp with its expected position using the source time base and a rational frame rate. Audio blocks must be contiguous. The decoded duration may differ from the picture by up to one 1,024-sample AAC packet. Checks cover technical delivery. Intentional holds, lip synchronization, visual quality and rights still need review.
 
 The integration tests create temporary copies with a missing frame, a changed frame rate and a truncated audio track. They require FFmpeg with libx264. Run the checker on trusted, short local exports. A full decode can take significant time and the tool holds the encoded file and frame logs in memory.
 
-## 本机播放
+## 在线观看与下载
 
-下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。七部短片均可直接播放和跳转镜头。中文模式下，《太阳替班员》《再改一点点》和《渡灯人》附有中文字幕。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。
+[直接打开中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/lot-50)。如需离线观看，下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。八部短片均可直接播放和跳转镜头。中文模式下，《太阳替班员》《再改一点点》《渡灯人》和《第 50 号拍品》附有中文字幕。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。

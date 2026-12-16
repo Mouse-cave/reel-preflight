@@ -34,5 +34,11 @@
     "sha256": "edff35f4f89675422e4e25a8a1cad60e6f34c2dc3611fa237ec7e2ce99f205d8",
     "max_bytes": 4000000,
     "size": "1280x720"
+  },
+  "lot-50.mp4": {
+    "frames": 1200,
+    "sha256": "dc213949a4733eed1caf258cd637e9b0c27e021383de8f6e74423c2d5e7a6813",
+    "max_bytes": 12000000,
+    "size": "720x1280"
   }
 }

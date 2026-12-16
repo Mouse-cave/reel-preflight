@@ -127,6 +127,26 @@ const items = [
     },
     lufs:"−18.6",
     peak:"−7.2"
+  },
+  {
+    id:"lot-50",
+    frames:1200,
+    portrait:true,
+    en:{
+      title:"Lot 50",
+      story:"A collector bids nine million dollars for the last star. Then he ignores a small sign below the glass.",
+      notes:"The waltz leaves two beats open for taps on the glass. As the bell jar lifts, watch the two characters trade places along separate arcs.",
+      cues:[[0,"Lot 49"],[7.3,"Bid"],[13.1,"Warning"],[18.17,"Tap"],[24.96,"Trade"],[35.21,"Again"]]
+    },
+    zh:{
+      title:"第 50 号拍品",
+      story:"收藏家花九百万美元拍下最后一颗星星，却没听玻璃罩前那句劝。",
+      notes:"圆舞曲故意空出了两拍，由敲玻璃的声音填上。钟罩升起时，两个角色分别沿弧线交换位置。",
+      cues:[[0,"星星"],[7.3,"竞价"],[13.1,"警示"],[18.17,"敲击"],[24.96,"交换"],[35.21,"再出价"]],
+      subtitles:[[0,68,"49 号拍品 · 最后一颗星星\n900 万美元"],[175,216,"出价"],[255,313,"成交 · 900 万美元"],[314,375,"请勿敲击玻璃"],[727,784,"50 号拍品 · 最后一位收藏家\n1 美元"],[845,886,"出价"],[910,948,"成交 · 1 美元"],[1131,1171,"第 50 号拍品"]]
+    },
+    lufs:"−18.2",
+    peak:"−3.0"
   }
 ];
 
@@ -206,13 +226,13 @@ function translate(item) {
 function display() {
   const dict = copy[lang];
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-  document.title = dict.title + ' · Mouse Cave Automation';
   document.querySelectorAll('[data-text]').forEach(t => {
     t.textContent = dict[t.dataset.text];
   });
   ['en', 'zh'].forEach(id => el(id).setAttribute('aria-pressed', String(id === lang)));
   const item = items[current];
   const words = item[lang];
+  document.title = words.title + ' · ' + dict.title + ' · Mouse Cave Automation';
   document.querySelector('.room').classList.toggle('portrait', Boolean(item.portrait));
   translate(item);
   video.setAttribute('aria-label', words.title);
@@ -263,17 +283,36 @@ async function play() {
   }
 }
 
-function choose(index) {
+// Only known film names can select a file. Fragments stay in the browser.
+function loadLink() {
+  const key = location.hash.slice(1);
+  const chinese = key.startsWith('zh/');
+  const id = chinese ? key.slice(3) : key;
+  const index = items.findIndex(item => item.id === id);
+  lang = chinese ? 'zh' : 'en';
+  sequence(false);
+  choose(index === -1 ? 0 : index, false);
+}
+
+function updateLink() {
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  const key = '#' + (lang === 'zh' ? 'zh/' : '') + items[current].id;
+  if (location.hash !== key) history.replaceState(null, '', key);
+}
+
+function choose(index, update = true) {
   request++;
   current = index;
   video.pause();
   video.src = 'media/' + items[index].id + '.mp4';
+  video.preload = 'metadata';
   video.poster = 'media/' + items[index].id + '.webp';
   video.load();
   el('error').hidden = true;
   video.controls = false;
   start.hidden = false;
   display();
+  if (update) updateLink();
 }
 
 el('films').replaceChildren(...items.map((item, i) => {
@@ -296,8 +335,9 @@ el('films').replaceChildren(...items.map((item, i) => {
   return button;
 }));
 
-el('zh').onclick = () => { lang = 'zh'; display(); };
-el('en').onclick = () => { lang = 'en'; display(); };
+for (const code of ['zh', 'en']) {
+  el(code).onclick = () => { lang = code; display(); updateLink(); };
+}
 start.onclick = () => { play(); video.focus({preventScroll:true}); };
 all.onclick = () => {
   if (continuous) {
@@ -321,6 +361,5 @@ video.onended = () => {
 };
 video.ontimeupdate = markShot;
 video.onplay = () => { start.hidden = true; video.controls = true; };
-video.controls = false;
-start.hidden = false;
-display();
+window.addEventListener('hashchange', loadLink);
+loadLink();
