@@ -70,7 +70,7 @@ class IntegrationTests(unittest.TestCase):
     def test_all_approved_copies(self):
         rc, items = self.invoke()
         self.assertEqual(rc, 0, items)
-        self.assertEqual([item["frames"] for item in items], [246, 480, 96, 1152])
+        self.assertEqual([item["frames"] for item in items], [246, 480, 96, 1152, 384])
 
     def test_manifest_dimensions_and_explicit_override(self):
         source = HERE / "dist/media/fossil-turn.mp4"

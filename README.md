@@ -1,8 +1,16 @@
 # Motion studies · Mouse Cave Automation
 
-Four short, independent 3D films and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
+Five original animated shorts and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
 
-**[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, English subtitles for the phone messages in *Yesterday, Please*, continuous playback and 17 shot cues. No installation needed.
+**[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions for both story films, continuous playback and 24 shot cues. No installation needed.
+
+## Sun Relay
+
+[![A courier gets a morning call and carries the sun across the city](dist/media/sun-relay-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/sun-relay.mp4)
+
+[Film with sound · 16 s · vertical](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/sun-relay.mp4)
+
+The sun calls in sick at 6:01. Who can cover the shift? Nine moving comic panels turn a ringing telephone into a race across the skyline. The courier, ink paths, halftone screens, brass cue and twin bells were created for this short. The offline player offers a Chinese translation of the lettering.
 
 ## Yesterday, Please
 
@@ -36,7 +44,7 @@ Nell has 52 facial controls and 14 speech shapes. The first four seconds were re
 
 Eight joints carry a turn from the base of the neck to the jaw. The last twenty frames hold while the synthesized rumble dies away. The form and sound are stylized.
 
-All previews use custom geometry. The editable projects, models and audio stems are kept separately.
+The artwork, 3D geometry and music are original. The editable projects, models and audio stems are kept separately.
 
 ## Verify the review copies
 
@@ -57,8 +65,9 @@ With no paths, it compares the films to the frame counts and SHA-256 digests in 
 | Nell & Grove Keeper | 480 | −19.1 LUFS | −4.7 dBTP |
 | Fossil Turn | 96 | −16.0 LUFS | −5.7 dBTP |
 | Yesterday, Please | 1,152 | −18.9 LUFS | −4.3 dBTP |
+| Sun Relay | 384 | −18.4 LUFS | −6.4 dBTP |
 
-The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please*. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
+The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please* and *Sun Relay*. The comic uses a 720 × 1280 portrait frame. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
 
 The checker walks the top-level MP4 boxes, then asks FFmpeg to decode both streams. It compares each presentation timestamp with its expected position using the source time base and a rational frame rate. Audio blocks must be contiguous. The decoded duration may differ from the picture by up to one 1,024-sample AAC packet. Checks cover technical delivery. Intentional holds, lip synchronization, visual quality and rights still need review.
 
@@ -66,4 +75,4 @@ The integration tests create temporary copies with a missing frame, a changed fr
 
 ## 本机播放
 
-下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。四部短片均可直接播放和跳转镜头。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。
+下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。五部短片均可直接播放和跳转镜头。中文模式下，《太阳替班员》附有中文字幕。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。

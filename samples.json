@@ -16,5 +16,11 @@
     "sha256": "f0e436e337a56c49b393a234ff7842ec5cc40de96433dd7f67e23b25659440c8",
     "max_bytes": 12000000,
     "size": "1280x720"
+  },
+  "sun-relay.mp4": {
+    "frames": 384,
+    "sha256": "400ff5b2870426bf7110c27faff6f44017b39cfcb3400cb966d40a401a4131f0",
+    "max_bytes": 12000000,
+    "size": "720x1280"
   }
 }

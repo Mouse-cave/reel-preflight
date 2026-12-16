@@ -64,6 +64,27 @@ const items = [
     },
     lufs:"−18.9",
     peak:"−4.3"
+  },
+  {
+    id:"sun-relay",
+    frames:384,
+    portrait:true,
+    captionLine:69,
+    en:{
+      title:"Sun Relay",
+      story:"At 6:01 the sun calls in sick. A sleepy courier gets one minute to deliver a new day.",
+      notes:"The phone’s two bells cut across a brass riff. Follow the sun emblem from the dial to the courier’s belt. Nine animated comic panels share one skyline, a clock and a 120 BPM score.",
+      cues:[[0,"6:01"],[2,"Call"],[5,"On it"],[7,"Launch"],[10,"Release"],[11,"Dawn"],[13,"Cover"]]
+    },
+    zh:{
+      title:"太阳替班员",
+      story:"早上六点零一分，太阳请了病假。睡眼惺忪的快递员只剩一分钟，得赶紧把白天送到。",
+      notes:"电话里的双铃打断了铜管乐。看看拨号盘，再看看快递员的腰带。九幅动态漫画共用同一座城市、同一个钟面和每分钟 120 拍的原创配乐。",
+      cues:[[0,"六点零一分"],[2,"来电"],[5,"交给我"],[7,"起跳"],[10,"送出"],[11,"天亮"],[13,"封面"]],
+      subtitles:[[0,43,"早上六点零一分，太阳请病假了。"],[48,73,"铃铃铃！"],[84,120,"能帮我顶个班吗？"],[120,144,"交给我！"],[200,224,"嗖——"],[247,259,"轰！"],[288,307,"六点零二分，准时送达。"],[324,383,"《太阳替班员》明天轮到谁？"]]
+    },
+    lufs:"−18.4",
+    peak:"−6.4"
   }
 ];
 
@@ -72,14 +93,14 @@ const copy = {
     title:'Motion studies', all:'Play all', stop:'Stop all', library:'Short films',
     notes:'Production notes', play:'Play', cue:'Shot cues', select:'Film selection',
     measure:['Picture','Frames','Loudness','True peak'],
-    credit:'Original 3D studies made with Codex, an AI assistant. Each watermarked preview features custom models, rigged animation and synthesized sound.',
+    credit:'Animation by Mouse Cave Automation with Codex, an AI assistant. Watermarked previews feature original 3D and drawn characters, animation and synthesized sound.',
     error:'Playback could not start. Try the play button or open the MP4 file in the media folder.'
   },
   zh:{
-    title:'三维动画', all:'全部播放', stop:'停止连播', library:'短片',
+    title:'动画短片', all:'全部播放', stop:'停止连播', library:'短片',
     notes:'制作笔记', play:'播放', cue:'跳转至镜头', select:'选片',
     measure:['画面','帧数','综合响度','真峰值'],
-    credit:'独立创作，使用 AI 助手 Codex。每部短片均采用原创几何模型、骨骼动画与合成音效，仅提供带水印的预览。',
+    credit:'Mouse Cave Automation 使用 AI 助手 Codex 独立制作。这里展示原创三维动画、动态漫画与合成音效，均为带水印的预览。',
     error:'当前无法播放。可以重试，或直接打开 media 里的 MP4 文件。'
   }
 };
@@ -128,7 +149,7 @@ function translate(item) {
   if (!code) return;
   const timestamp = f => new Date(Math.round(f*1000/24)).toISOString().slice(11,23);
   const cues = item[code].subtitles.map(([start, end, text]) =>
-    timestamp(start) + ' --> ' + timestamp(end) + (item.portrait ? ' line:9%' : ' line:12%') + '\n' + text
+    timestamp(start) + ' --> ' + timestamp(end) + ` line:${item.captionLine ?? (item.portrait ? 9 : 12)}%` + '\n' + text
   );
   const tag = node('track');
   tag.kind = 'subtitles';
