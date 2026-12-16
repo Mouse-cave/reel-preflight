@@ -1,8 +1,18 @@
 # Motion studies · Mouse Cave Automation
 
-Ten short films and game clips, with a Python tool for checking each file before a screening. Mouse Cave Automation made the original animation, synthesized sound and code with Codex, an AI assistant. The videos carry a review watermark.
+Eleven short films and game clips, with a Python tool for checking each file before a screening. Mouse Cave Automation made the original animation, synthesized sound and code with Codex, an AI assistant. The videos carry a review watermark.
 
-**[Watch online](https://mouse-cave.github.io/reel-preflight/#last-tram)** · [中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/last-tram) · **[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions on seven films, continuous playback and 54 chapter cues. No installation needed.
+**[Watch online](https://mouse-cave.github.io/reel-preflight/#ticket-048)** · [中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/ticket-048) · **[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions on seven films, continuous playback and 60 chapter cues. No installation needed.
+
+## The Midnight Clerk
+
+[![The lion turns the last digit, then feeds a ticket through its teeth.](dist/media/ticket-048-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/ticket-048.mp4)
+
+[Play](https://mouse-cave.github.io/reel-preflight/#ticket-048) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/ticket-048) · [MP4 · 11 s · 1080p](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/ticket-048.mp4) · [First model](https://mouse-cave.github.io/reel-preflight/#midnight-clerk)
+
+The slip says “Please arrive yesterday.” For this second pass we studied [Foshan lion heads](https://www.ihchina.cn/project_details/14166) and the [Gibson ticket machine](https://amershammuseum.org/objects/this-is-test-1/). The new lion has overlapping eyelids, a brushed fringe and a paper path between two rollers. Its hinged rear panel is marked with the studio’s original mouse.
+
+The first six seconds use the close-up model in Blender. At 0:06 the same action plays in Three.js alongside a rotating wireframe. The game version has 29,556 triangles, 43 joints and two materials. We checked the FBX in Blender and the GLB in Three.js. Unity is untested.
 
 ## Last Tram
 
@@ -62,7 +72,7 @@ The sun calls in sick at 6:01. Who can cover the shift? Nine moving comic panels
 
 Her birthday message to Mom arrives at midnight, just too late. What if the clerk on the night shift could give her the minute back? The phone, clock hands and paper ticket follow the same timeline across 19 Blender shots and an animated end title. Chinese text appears in the film. Choose English in the offline player for translated captions.
 
-## The Midnight Clerk
+## The Midnight Clerk · first model
 
 [![A lion-faced ticket machine wakes up and issues ticket 048](dist/media/midnight-clerk-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/midnight-clerk.mp4)
 
@@ -103,7 +113,8 @@ With no paths, it compares the films to the frame counts and SHA-256 digests in 
 
 | Film | Frames at 24 fps | Integrated loudness | True peak |
 | --- | ---: | ---: | ---: |
-| The Midnight Clerk | 246 | −19.4 LUFS | −2.7 dBTP |
+| The Midnight Clerk | 264 | −17.2 LUFS | −3.1 dBTP |
+| The Midnight Clerk · first model | 246 | −19.4 LUFS | −2.7 dBTP |
 | Nell & Grove Keeper | 480 | −19.1 LUFS | −4.7 dBTP |
 | Fossil Turn | 96 | −16.0 LUFS | −5.7 dBTP |
 | Yesterday, Please | 1,152 | −18.9 LUFS | −4.3 dBTP |
@@ -114,7 +125,7 @@ With no paths, it compares the films to the frame counts and SHA-256 digests in 
 | Dusk | 360 | −18.6 LUFS | −3.8 dBTP |
 | Last Tram | 360 | −18.3 LUFS | −4.8 dBTP |
 
-The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please*, *Sun Relay*, *One Tiny Change* and *Lot 50*. The last three and *Last Tram* use a 720 × 1280 portrait frame. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
+The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please*, *Sun Relay*, *One Tiny Change* and *Lot 50*. The last three and *Last Tram* use a 720 × 1280 portrait frame. The new cut of *The Midnight Clerk* uses 1920 × 1080 with an 8,000,000-byte limit. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
 
 The checker walks the top-level MP4 boxes, then asks FFmpeg to decode both streams. It compares each presentation timestamp with its expected position using the source time base and a rational frame rate. Audio blocks must be contiguous. The decoded duration may differ from the picture by up to one 1,024-sample AAC packet. Checks cover technical delivery. Intentional holds, lip synchronization, visual quality and rights still need review.
 

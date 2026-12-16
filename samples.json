@@ -1,4 +1,10 @@
 {
+  "ticket-048.mp4": {
+    "frames": 264,
+    "sha256": "03b772f6522e77ed7232bf10f5593ce1c999f7c79c1cff42f21f623037c00c19",
+    "size": "1920x1080",
+    "max_bytes": 8000000
+  },
   "midnight-clerk.mp4": {
     "frames": 246,
     "sha256": "990acbd2bb5cd3c76d165ea80bf1131061bc6ef5a2a84465633f5371033655ae"

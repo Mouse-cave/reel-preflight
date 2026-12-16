@@ -34,7 +34,7 @@
     <section id="theater" aria-labelledby="title">
       <div id="screen">
         <video id="film" controls preload="none" playsinline width="1280" height="720"
-               src="media/midnight-clerk.mp4" poster="media/midnight-clerk.webp" aria-describedby="story"></video>
+               src="media/ticket-048.mp4" poster="media/ticket-048.webp" aria-describedby="story"></video>
         <button id="start" hidden aria-label="Play">
           <svg viewBox="0 0 54 54" width="30" height="30" fill="currentColor" aria-hidden="true">
             <path d="M16 9 Q16 6 19 8L46 25 Q49 27 46 29L19 46 Q16 48 16 45Z"/>
@@ -43,15 +43,16 @@
       </div>
       <p id="error" hidden role="alert"></p>
       <div class="info">
-        <p id="story">A tap on the bell wakes a sleepy ticket machine. Number 047 flips to 048. The slip asks you to arrive yesterday.</p>
-        <span class="mono" id="length">10.25 s</span>
+        <p id="story">Ticket 048 is ready. Please arrive yesterday.</p>
+        <span class="mono" id="length">11.00 s</span>
       </div>
       <nav id="cues" aria-label="Shot cues"></nav>
+      <button type="button" id="alternate" hidden></button>
     </section>
     <aside aria-label="Playlist">
-      <div class="list-head"><h2 data-text="library">Short films</h2><span class="mono" id="total">206.25 s</span></div>
+      <div class="list-head"><h2 data-text="library">Short films</h2><span class="mono" id="total">217.25 s</span></div>
       <nav id="films" aria-label="Film selection">
-        <a href="media/midnight-clerk.mp4">The Midnight Clerk</a>
+        <a href="media/ticket-048.mp4">The Midnight Clerk</a>
         <a href="media/nell-and-grove.mp4">Nell &amp; Grove Keeper</a>
         <a href="media/fossil-turn.mp4">Fossil Turn</a>
         <a href="media/yesterday-please.mp4">Yesterday, Please</a>
@@ -61,6 +62,7 @@
         <a href="media/lot-50.mp4">Lot 50</a>
         <a href="media/dusk.mp4">Dusk</a>
         <a href="media/last-tram.mp4">Last Tram</a>
+        <a href="media/midnight-clerk.mp4">Clerk · first model</a>
       </nav>
       <details id="notes" open>
         <summary><span data-text="notes">Production notes</span><span class="fold" aria-hidden="true"></span></summary>

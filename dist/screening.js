@@ -2,18 +2,18 @@
 
 const items = [
   {
-    id:'midnight-clerk', frames:246, lufs:'−19.4', peak:'−2.7',
+    id:'ticket-048', frames:264, lufs:'−17.2', peak:'−3.1',
     en:{
       title:'The Midnight Clerk',
-      story:'A tap on the bell wakes a sleepy ticket machine. Number 047 flips to 048. The slip asks you to arrive yesterday.',
-      notes:'The eyes move first. The counter follows, then the paper curls out between the teeth. The last shot shows the same action in a browser, including the wireframe.',
-      cues:[[0,'Bell'],[2.55,'Ticket'],[6.25,'Turntable']]
+      story:'Ticket 048 is ready. Please arrive yesterday.',
+      notes:'A service bell wakes the lion. Watch the last digit turn, then listen for three short feeds as the rollers push the slip past its teeth. At 0:06 the browser model takes over. Its 43 joints drive the eyes, the paper and the moving parts across 29,556 triangles.',
+      cues:[[0,'Bell'],[1.292,'Digits'],[2.084,'Rollers'],[3.834,'Desk'],[6,'Wireframe'],[9.5,'Back']]
     },
     zh:{
       title:'夜班取号兽',
-      story:'铃响，值夜班的小狮子睁开眼。号码从 047 翻到 048，纸条上写着“请于昨日到场”。',
-      notes:'视线先动，数字翻页，再让纸条沿着弧线从牙齿间滑出。片尾切入浏览器中的实时模型，展示同一动作和线框。',
-      cues:[[0,'响铃'],[2.55,'出票'],[6.25,'转台']]
+      story:'请 048 号到窗口办理。请于昨日到场。',
+      notes:'先看个位数翻过去，再听牙齿后面的滚轮分三次送纸。第 6 秒切到浏览器，左边重放出票，右边从线框转到机背。实时模型用 43 根骨骼带动眼睛、票纸和机件，共 29,556 个三角面。',
+      cues:[[0,'按铃'],[1.292,'翻号'],[2.084,'走纸'],[3.834,'柜台'],[6,'线框'],[9.5,'机背']]
     }
   },
   {
@@ -189,19 +189,34 @@ const items = [
     },
     lufs:"−18.3",
     peak:"−4.8"
+  },
+  {
+    id:'midnight-clerk', frames:246, lufs:'−19.4', peak:'−2.7',
+    en:{
+      title:'Clerk · first model',
+      story:'A tap on the bell wakes a sleepy ticket machine. Number 047 flips to 048. The slip asks you to arrive yesterday.',
+      notes:'The eyes move first. The counter follows, then the paper curls out between the teeth. The last shot shows the same action in a browser, including the wireframe.',
+      cues:[[0,'Bell'],[2.55,'Ticket'],[6.25,'Turntable']]
+    },
+    zh:{
+      title:'取号兽初版',
+      story:'铃响，值夜班的小狮子睁开眼。号码从 047 翻到 048，纸条上写着“请于昨日到场”。',
+      notes:'视线先动，数字翻页，再让纸条沿着弧线从牙齿间滑出。片尾切入浏览器中的实时模型，展示同一动作和线框。',
+      cues:[[0,'响铃'],[2.55,'出票'],[6.25,'转台']]
+    }
   }
 ];
 
 const copy = {
   en:{
-    title:'Motion studies', all:'Play all', stop:'Stop all', library:'Ten films',
+    title:'Motion studies', all:'Play all', stop:'Stop all', library:'Eleven films',
     notes:'Production notes', play:'Play', cue:'Shot cues', select:'Film selection',
     measure:['Picture','Frames','Loudness','True peak'],
     credit:'Animation by Mouse Cave Automation with Codex, an AI assistant. Watermarked previews feature original 3D and drawn characters, animation and synthesized sound.',
     error:'Playback could not start. Try the play button or open the MP4 file in the media folder.'
   },
   zh:{
-    title:'动画短片', all:'全部播放', stop:'停止连播', library:'十部短片',
+    title:'动画短片', all:'全部播放', stop:'停止连播', library:'十一部短片',
     notes:'制作笔记', play:'播放', cue:'跳转至镜头', select:'选片',
     measure:['画面','帧数','综合响度','真峰值'],
     credit:'Mouse Cave Automation 使用 AI 助手 Codex 独立制作。这里展示原创三维动画、动态漫画与合成音效，均为带水印的预览。',
@@ -282,6 +297,23 @@ function display() {
   el('error').textContent = dict.error;
   el('title').textContent = words.title;
   el('story').textContent = words.story;
+  const alternate = el('alternate');
+  const newer = item.id === 'ticket-048';
+  alternate.hidden = !newer && item.id !== 'midnight-clerk';
+  if (!alternate.hidden) {
+    const target = newer ? 'midnight-clerk' : 'ticket-048';
+    alternate.textContent = lang === 'zh'
+      ? (newer ? '对照初版' : '回到新版')
+      : (newer ? 'Watch the first model' : 'Watch the new model');
+    alternate.onclick = () => {
+      sequence(false);
+      choose(items.findIndex(film => film.id === target));
+      if (video.getBoundingClientRect().top < 0) video.scrollIntoView({block:'center'});
+      play();
+    };
+  } else {
+    alternate.onclick = null;
+  }
   el('process').textContent = words.notes;
   el('length').textContent = (item.frames/24).toFixed(2) + ' s';
   const stats = [(item.portrait ? '9∶16' : '16∶9') + ' · 24 fps', String(item.frames), item.lufs + ' LUFS', item.peak + ' dBTP'];

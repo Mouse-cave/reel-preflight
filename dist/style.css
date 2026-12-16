@@ -45,6 +45,8 @@ p{font-size:1rem;line-height:1.6;color:var(--fog)}
 .cue{display:flex;align-items:baseline;gap:.48rem;font-size:.975rem;min-height:2.5rem;line-height:2.5rem;border-top:2px solid var(--rule)}
 .cue time{font-weight:600;font-size:.81rem}
 .cue:hover,.cue[aria-current=true]{border-color:var(--accent)}
+#alternate{font-size:1rem;font-weight:600;min-height:2.75rem;color:var(--accent);text-decoration:underline;text-underline-offset:.22rem}
+#alternate:hover{color:var(--ink)}
 aside{min-width:0}
 .list-head{padding:.08rem 0 .8rem}
 .list-head h2,summary{font-size:1.125rem;font-weight:700;letter-spacing:-.02em}
