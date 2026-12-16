@@ -40,5 +40,11 @@
     "sha256": "dc213949a4733eed1caf258cd637e9b0c27e021383de8f6e74423c2d5e7a6813",
     "max_bytes": 12000000,
     "size": "720x1280"
+  },
+  "dusk.mp4": {
+    "frames": 360,
+    "sha256": "b5d28e1ac3ecb5d8f181a659ac312e85f8406aa64fa2292c79022690a3821169",
+    "max_bytes": 4000000,
+    "size": "1280x720"
   }
 }

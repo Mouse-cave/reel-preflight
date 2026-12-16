@@ -1,8 +1,16 @@
 # Motion studies · Mouse Cave Automation
 
-Eight original animated shorts and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
+Nine original animated shorts and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
 
-**[Watch online](https://mouse-cave.github.io/reel-preflight/#lot-50)** · [中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/lot-50) · **[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions on five films, continuous playback and 42 shot cues. No installation needed.
+**[Watch online](https://mouse-cave.github.io/reel-preflight/#dusk)** · [中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/dusk) · **[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions on six films, continuous playback and 48 shot cues. No installation needed.
+
+## Dusk
+
+[![An orange tab slips through a slot and turns under the brass rim of a lamp.](dist/media/dusk-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/dusk.mp4)
+
+[Play](https://mouse-cave.github.io/reel-preflight/#dusk) · [中文](https://mouse-cave.github.io/reel-preflight/#zh/dusk) · [MP4 · 15 s · landscape](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/dusk.mp4)
+
+What keeps a lamp from lifting off its base? The cutaway at 0:05 follows one orange tab under the brass lip. At 0:07 the angle display tracks the lamp as it turns through 90°. Listen for the click before it lights up. A Blender concept study with original sound.
 
 ## Lot 50
 
@@ -95,6 +103,7 @@ With no paths, it compares the films to the frame counts and SHA-256 digests in 
 | One Tiny Change | 240 | −18.5 LUFS | −3.3 dBTP |
 | Vesper | 432 | −18.6 LUFS | −7.2 dBTP |
 | Lot 50 | 1,200 | −18.2 LUFS | −3 dBTP |
+| Dusk | 360 | −18.6 LUFS | −3.8 dBTP |
 
 The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please*, *Sun Relay*, *One Tiny Change* and *Lot 50*. The last three use a 720 × 1280 portrait frame. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
 
@@ -104,4 +113,4 @@ The integration tests create temporary copies with a missing frame, a changed fr
 
 ## 在线观看与下载
 
-[直接打开中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/lot-50)。如需离线观看，下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。八部短片均可直接播放和跳转镜头。中文模式下，《太阳替班员》《再改一点点》《渡灯人》和《第 50 号拍品》附有中文字幕。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。
+[直接打开中文放映页](https://mouse-cave.github.io/reel-preflight/#zh/dusk)。如需离线观看，下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。九部短片均可直接播放和跳转镜头。中文模式下，《太阳替班员》《再改一点点》《渡灯人》《第 50 号拍品》和《暮灯》附有中文字幕。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。
