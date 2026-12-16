@@ -85,6 +85,27 @@ const items = [
     },
     lufs:"−18.4",
     peak:"−6.4"
+  },
+  {
+    id:"one-tiny-change",
+    frames:240,
+    portrait:true,
+    captionLine:48,
+    en:{
+      title:"One Tiny Change",
+      story:"The poster is approved. A little office moth finally has time to take a sip.",
+      notes:"Follow the eyes from version to version. The fingers and the cup share one motion path. The music stops for the sip, then the very first notification returns. This is a fictional review screen.",
+      cues:[[0,"Files"],[2,"Review"],[3,"Click"],[4.5,"Approved"],[6.5,"Tea"],[7.29,"Message"]]
+    },
+    zh:{
+      title:"再改一点点",
+      story:"海报总算定稿了。小飞蛾终于可以喝口茶，客户那头又响了一声。",
+      notes:"眼睛先看向下一个文件，头再跟上。手指和杯把同步移动，喝茶时音乐突然停了，开头的提示音又响起来。界面为剧情自制。",
+      cues:[[0,"版本"],[2,"送审"],[3,"点击"],[4.5,"通过"],[6.5,"喝茶"],[7.29,"来信"]],
+      subtitles:[[0,47,"客户问，哪份是最终版？"],[48,75,"海报第九版 · 请客户确认"],[76,95,"已发送"],[96,109,"审核中"],[109,164,"审核通过"],[181,238,"客户说，再改一点点……"]]
+    },
+    lufs:"−18.5",
+    peak:"−3.3"
   }
 ];
 

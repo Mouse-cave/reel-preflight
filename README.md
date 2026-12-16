@@ -1,8 +1,16 @@
 # Motion studies · Mouse Cave Automation
 
-Five original animated shorts and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
+Six original animated shorts and a Python tool for checking the files before a screening. The animation, synthesized sound and code were made with Codex, an AI assistant. These are watermarked portfolio studies.
 
-**[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions for both story films, continuous playback and 24 shot cues. No installation needed.
+**[Download the screening room](https://github.com/Mouse-cave/reel-preflight/archive/refs/heads/main.zip)** · Unzip and open `dist/index.html` in a modern browser. The player works offline with English and Chinese notes, translated captions for three story films, continuous playback and 30 shot cues. No installation needed.
+
+## One Tiny Change
+
+[![A little office moth tries to finish a poster and take a sip of tea](dist/media/one-tiny-change-loop.webp)](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/one-tiny-change.mp4)
+
+[Film with sound · 10 s · vertical](https://github.com/Mouse-cave/reel-preflight/raw/refs/heads/main/dist/media/one-tiny-change.mp4)
+
+The client has approved the poster. Can the artist get one sip of tea before the next message arrives? An original felt-style puppet follows the files with its eyes. The same two notes interrupt the scene twice. The review screen is fictional. All music and effects were synthesized for the short.
 
 ## Sun Relay
 
@@ -66,8 +74,9 @@ With no paths, it compares the films to the frame counts and SHA-256 digests in 
 | Fossil Turn | 96 | −16.0 LUFS | −5.7 dBTP |
 | Yesterday, Please | 1,152 | −18.9 LUFS | −4.3 dBTP |
 | Sun Relay | 384 | −18.4 LUFS | −6.4 dBTP |
+| One Tiny Change | 240 | −18.5 LUFS | −3.3 dBTP |
 
-The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please* and *Sun Relay*. The comic uses a 720 × 1280 portrait frame. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
+The default profile is 1280 × 720 progressive, square pixels, 24 fps, H.264 4:2:0, stereo AAC at 48 kHz and at most 4,000,000 bytes. The manifest sets a 12,000,000-byte limit for *Yesterday, Please*, *Sun Relay* and *One Tiny Change*. The last two use a 720 × 1280 portrait frame. Use `--size` and `--max-bytes` to override those settings. The non-fragmented MP4 index must precede the media. Integrated loudness must be between −23 and −15 LUFS and true peak at most −1 dBTP. These are the limits chosen for these screenings.
 
 The checker walks the top-level MP4 boxes, then asks FFmpeg to decode both streams. It compares each presentation timestamp with its expected position using the source time base and a rational frame rate. Audio blocks must be contiguous. The decoded duration may differ from the picture by up to one 1,024-sample AAC packet. Checks cover technical delivery. Intentional holds, lip synchronization, visual quality and rights still need review.
 
@@ -75,4 +84,4 @@ The integration tests create temporary copies with a missing frame, a changed fr
 
 ## 本机播放
 
-下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。五部短片均可直接播放和跳转镜头。中文模式下，《太阳替班员》附有中文字幕。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。
+下载并解压上方的压缩包，打开 `dist/index.html`，选择右上角的“中文”。六部短片均可直接播放和跳转镜头。中文模式下，《太阳替班员》和《再改一点点》附有中文字幕。选择英文时，《请于昨日到场》会显示手机消息和纸条的英文翻译。只看作品无需安装 Python 或 FFmpeg。验片脚本用于复核视频帧、音轨、响度和交付版本。

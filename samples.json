@@ -22,5 +22,11 @@
     "sha256": "400ff5b2870426bf7110c27faff6f44017b39cfcb3400cb966d40a401a4131f0",
     "max_bytes": 12000000,
     "size": "720x1280"
+  },
+  "one-tiny-change.mp4": {
+    "frames": 240,
+    "sha256": "71c8363f8ebb7ccf75fd87afed95535a40d4e29f139011c06df7243cc0029441",
+    "max_bytes": 12000000,
+    "size": "720x1280"
   }
 }
