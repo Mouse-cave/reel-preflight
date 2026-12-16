@@ -28,5 +28,11 @@
     "sha256": "71c8363f8ebb7ccf75fd87afed95535a40d4e29f139011c06df7243cc0029441",
     "max_bytes": 12000000,
     "size": "720x1280"
+  },
+  "vesper.mp4": {
+    "frames": 432,
+    "sha256": "edff35f4f89675422e4e25a8a1cad60e6f34c2dc3611fa237ec7e2ce99f205d8",
+    "max_bytes": 4000000,
+    "size": "1280x720"
   }
 }

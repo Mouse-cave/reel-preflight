@@ -106,6 +106,27 @@ const items = [
     },
     lufs:"−18.5",
     peak:"−3.3"
+  },
+  {
+    id:"vesper",
+    frames:432,
+    portrait:false,
+    captionLine:88,
+    en:{
+      title:"Vesper",
+      story:"The keeper of the last ferry changes her uniform before the night shift. See three outfits, three palettes and the same figure at map scale.",
+      notes:"The ceremonial outfit uses 21,952 triangles. The lower mesh uses 9,410. Both share 52 joints and four materials. Five shape controls run across their own ranges. The last view calibrates the projected height to 100 pixels, then magnifies it four times.",
+      cues:[[0,"Vesper"],[3,"Wardrobe"],[6,"Shape keys"],[9,"Dyes"],[12,"Detail"],[15,"Map view"]]
+    },
+    zh:{
+      title:"渡灯人",
+      story:"末班船开航前，渡灯人换上礼服。看同一个角色如何更换装束、染色，再到俯视地图里认出她。",
+      notes:"礼服造型使用 21,952 个三角面，低精度版使用 9,410 个。两个版本共用 52 个关节和四种材质。体型百分比采用本样机的相对控制范围。末段将角色投影高度校准至 100 像素，右侧放大四倍显示。",
+      cues:[[0,"渡灯人"],[3,"换装"],[6,"形态键"],[9,"染色"],[12,"细节层次"],[15,"地图视角"]],
+      subtitles:[[0,72,"渡灯人，末班船的守夜人。"],[72,144,"发型、上装、手套、裤子和靴子共用一副骨架。"],[144,216,"外套、腰带和衣摆随体型一起变化。"],[216,288,"三种颜色分别控制外套、披肩与头发。"],[288,360,"完整礼服有两档网格精度，共用四种材质。"],[360,432,"俯视 35°，左侧原尺寸，右侧放大四倍。"]]
+    },
+    lufs:"−18.6",
+    peak:"−7.2"
   }
 ];
 
