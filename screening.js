@@ -127,6 +127,26 @@ const items = [
     },
     lufs:"−18.6",
     peak:"−7.2"
+  },
+  {
+    id:"lot-50",
+    frames:1200,
+    portrait:true,
+    en:{
+      title:"Lot 50",
+      story:"A collector bids nine million dollars for the last star. Then he ignores a small sign below the glass.",
+      notes:"The waltz leaves two beats open for taps on the glass. As the bell jar lifts, watch the two characters trade places along separate arcs.",
+      cues:[[0,"Lot 49"],[7.3,"Bid"],[13.1,"Warning"],[18.17,"Tap"],[24.96,"Trade"],[35.21,"Again"]]
+    },
+    zh:{
+      title:"第 50 号拍品",
+      story:"收藏家花九百万美元拍下最后一颗星星，却没听玻璃罩前那句劝。",
+      notes:"圆舞曲故意空出了两拍，由敲玻璃的声音填上。钟罩升起时，两个角色分别沿弧线交换位置。",
+      cues:[[0,"星星"],[7.3,"竞价"],[13.1,"警示"],[18.17,"敲击"],[24.96,"交换"],[35.21,"再出价"]],
+      subtitles:[[0,68,"49 号拍品 · 最后一颗星星\n900 万美元"],[175,216,"出价"],[255,313,"成交 · 900 万美元"],[314,375,"请勿敲击玻璃"],[727,784,"50 号拍品 · 最后一位收藏家\n1 美元"],[845,886,"出价"],[910,948,"成交 · 1 美元"],[1131,1171,"第 50 号拍品"]]
+    },
+    lufs:"−18.2",
+    peak:"−3.0"
   }
 ];
 
